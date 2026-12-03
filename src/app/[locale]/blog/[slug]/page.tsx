@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAllPosts, getPostBySlug } from "@/sanity/queries/blog";
 import { siteConfig } from "@/config/site";
+import { BreadcrumbSchema } from "@/components/layout/StructuredData";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -431,6 +432,11 @@ export default async function BlogPostPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
+      <BreadcrumbSchema items={[
+        { name: "Home",  url: `${siteConfig.url}/${locale}` },
+        { name: "Blog",  url: `${siteConfig.url}/${locale}/blog` },
+        { name: title,   url: `${siteConfig.url}/${locale}/blog/${slug}` },
+      ]} />
       {/* Header strip */}
       <div className="bg-brand-navy text-white py-12 px-4">
         <div className="max-w-3xl mx-auto">

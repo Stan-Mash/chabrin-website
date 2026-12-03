@@ -5,6 +5,7 @@ import AboutHero from "@/components/sections/about/AboutHero";
 import Mission from "@/components/sections/about/Mission";
 import Timeline from "@/components/sections/about/Timeline";
 import Accreditations from "@/components/sections/about/Accreditations";
+import { BreadcrumbSchema } from "@/components/layout/StructuredData";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -25,6 +26,10 @@ export default async function AboutPage({ params }: Props) {
   setRequestLocale(locale);
   return (
     <>
+      <BreadcrumbSchema items={[
+        { name: "Home",     url: `${siteConfig.url}/${locale}` },
+        { name: "About Us", url: `${siteConfig.url}/${locale}/about` },
+      ]} />
       <AboutHero />
       <Mission />
       <Timeline />

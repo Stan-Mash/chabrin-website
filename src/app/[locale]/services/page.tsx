@@ -6,6 +6,7 @@ import ServicesList from "@/components/sections/services/ServicesList";
 import Process from "@/components/sections/services/Process";
 import ServicesCTA from "@/components/sections/services/ServicesCTA";
 import LandlordYieldCalculator from "@/components/forms/LandlordYieldCalculator";
+import { BreadcrumbSchema, ServiceListSchema } from "@/components/layout/StructuredData";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -26,6 +27,11 @@ export default async function ServicesPage({ params }: Props) {
   setRequestLocale(locale);
   return (
     <>
+      <BreadcrumbSchema items={[
+        { name: "Home",         url: `${siteConfig.url}/${locale}` },
+        { name: "Our Services", url: `${siteConfig.url}/${locale}/services` },
+      ]} />
+      <ServiceListSchema />
       <ServicesHero />
       <ServicesList />
       <Process />

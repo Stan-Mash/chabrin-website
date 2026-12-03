@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import Link from "next/link";
 import { getListingByReference } from "@/db/queries/listings";
-import { PropertySchema } from "@/components/layout/StructuredData";
+import { PropertySchema, BreadcrumbSchema } from "@/components/layout/StructuredData";
 import { siteConfig } from "@/config/site";
 
 interface PageProps {
@@ -59,6 +59,11 @@ export default async function PropertyDetailPage({ params }: PageProps) {
 
   return (
     <main className="min-h-screen bg-surface">
+      <BreadcrumbSchema items={[
+        { name: "Home",       url: `${siteConfig.url}/${locale}` },
+        { name: "Properties", url: `${siteConfig.url}/${locale}/properties` },
+        { name: listing.title, url: `${siteConfig.url}/${locale}/properties/${ref}` },
+      ]} />
       <PropertySchema
         reference={listing.reference}
         title={listing.title}

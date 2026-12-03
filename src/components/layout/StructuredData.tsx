@@ -27,31 +27,11 @@ export function OrganizationSchema() {
     email: siteConfig.contact.email,
     foundingDate: "1990",
     areaServed: [
-      {
-        "@type": "City",
-        name: "Nairobi",
-        addressCountry: "KE",
-      },
-      {
-        "@type": "City",
-        name: "Kiambu",
-        addressCountry: "KE",
-      },
-      {
-        "@type": "City",
-        name: "Murang'a",
-        addressCountry: "KE",
-      },
-      {
-        "@type": "City",
-        name: "Kajiado",
-        addressCountry: "KE",
-      },
-      {
-        "@type": "City",
-        name: "Machakos",
-        addressCountry: "KE",
-      },
+      { "@type": "City", name: "Nairobi",   addressCountry: "KE" },
+      { "@type": "City", name: "Kiambu",    addressCountry: "KE" },
+      { "@type": "City", name: "Murang'a",  addressCountry: "KE" },
+      { "@type": "City", name: "Kajiado",   addressCountry: "KE" },
+      { "@type": "City", name: "Machakos",  addressCountry: "KE" },
     ],
     address: {
       "@type": "PostalAddress",
@@ -61,6 +41,20 @@ export function OrganizationSchema() {
       postalCode: "00620",
       addressCountry: "KE",
     },
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        opens: "08:00",
+        closes: "17:00",
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Saturday"],
+        opens: "09:00",
+        closes: "13:00",
+      },
+    ],
     sameAs: [
       siteConfig.social.facebook,
       siteConfig.social.instagram,
@@ -217,6 +211,82 @@ export function FAQSchema({
         text: faq.answer,
       },
     })),
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      suppressHydrationWarning
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    />
+  );
+}
+
+/**
+ * Service list schema for the Services page.
+ * Adds semantic markup for each service offering.
+ */
+export function ServiceListSchema() {
+  const base = siteConfig.url;
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Property Services — Chabrin Agencies Limited",
+    url: `${base}/en/services`,
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        item: {
+          "@type": "Service",
+          name: "Property Management",
+          description:
+            "End-to-end management of residential and commercial properties. Rent collection, tenant relations, and monthly financial reporting, managed directly by your dedicated property manager.",
+          provider: { "@type": "RealEstateAgent", name: siteConfig.name, url: base },
+          areaServed: { "@type": "City", name: "Nairobi", addressCountry: "KE" },
+          url: `${base}/en/services#management`,
+        },
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        item: {
+          "@type": "Service",
+          name: "Leasing & Letting",
+          description:
+            "Professional tenant sourcing, vetting, and placement. We handle lease preparation, digital signing, and handover documentation.",
+          provider: { "@type": "RealEstateAgent", name: siteConfig.name, url: base },
+          areaServed: { "@type": "City", name: "Nairobi", addressCountry: "KE" },
+          url: `${base}/en/services#leasing`,
+        },
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        item: {
+          "@type": "Service",
+          name: "Property Valuation",
+          description:
+            "Accurate market valuations for residential, commercial, and industrial properties across our coverage area, backed by current market data and deep local expertise.",
+          provider: { "@type": "RealEstateAgent", name: siteConfig.name, url: base },
+          areaServed: { "@type": "City", name: "Nairobi", addressCountry: "KE" },
+          url: `${base}/en/services#valuation`,
+        },
+      },
+      {
+        "@type": "ListItem",
+        position: 4,
+        item: {
+          "@type": "Service",
+          name: "Digital Lease Management",
+          description:
+            "End-to-end digital lease signing and document management. Every lease is prepared, reviewed, and executed digitally with a complete audit trail and zero paperwork.",
+          provider: { "@type": "RealEstateAgent", name: siteConfig.name, url: base },
+          areaServed: { "@type": "City", name: "Nairobi", addressCountry: "KE" },
+          url: `${base}/en/services#digital`,
+        },
+      },
+    ],
   };
 
   return (
