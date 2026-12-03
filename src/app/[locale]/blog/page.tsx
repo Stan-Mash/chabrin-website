@@ -10,7 +10,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     title: "Blog & Insights",
     description: "Property market insights, landlord guides, tenant tips, and real estate news from Chabrin Agencies Limited.",
-    alternates: { canonical: `${siteConfig.url}/${locale}/blog` },
+    alternates: {
+      canonical: `${siteConfig.url}/${locale}/blog`,
+      languages: { en: `${siteConfig.url}/en/blog`, sw: `${siteConfig.url}/sw/blog` },
+    },
   };
 }
 

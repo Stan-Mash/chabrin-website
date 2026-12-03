@@ -13,7 +13,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: t("hero_title"),
     description: t("hero_subtitle"),
-    alternates: { canonical: `${siteConfig.url}/${locale}/faq` },
+    alternates: {
+      canonical: `${siteConfig.url}/${locale}/faq`,
+      languages: { en: `${siteConfig.url}/en/faq`, sw: `${siteConfig.url}/sw/faq` },
+    },
   };
 }
 

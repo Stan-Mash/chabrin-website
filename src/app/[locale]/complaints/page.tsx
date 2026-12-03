@@ -15,7 +15,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       "Submit a complaint, maintenance request, or feedback to Chabrin Agencies. " +
       "Every submission is acknowledged with a reference number and tracked to resolution. " +
       "Serving tenants and landlords across Nairobi, Kiambu, Murang'a, Kajiado, Machakos, and beyond.",
-    alternates: { canonical: `${siteConfig.url}/${locale}/complaints` },
+    alternates: {
+      canonical: `${siteConfig.url}/${locale}/complaints`,
+      languages: { en: `${siteConfig.url}/en/complaints`, sw: `${siteConfig.url}/sw/complaints` },
+    },
   };
 }
 

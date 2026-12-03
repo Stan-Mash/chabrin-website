@@ -12,7 +12,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: "Contact Us",
     description: "Get in touch with Chabrin Agencies. Send an enquiry, request a property management consultation, or ask about available properties across Kenya.",
-    alternates: { canonical: `${siteConfig.url}/${locale}/contact` },
+    alternates: {
+      canonical: `${siteConfig.url}/${locale}/contact`,
+      languages: { en: `${siteConfig.url}/en/contact`, sw: `${siteConfig.url}/sw/contact` },
+    },
   };
 }
 

@@ -1,5 +1,6 @@
 ﻿import { MetadataRoute } from "next";
 import { getPublishedListings } from "@/db/queries/listings";
+import { getAllPosts } from "@/sanity/queries/blog";
 import { siteConfig } from "@/config/site";
 
 /**
@@ -12,8 +13,11 @@ import { siteConfig } from "@/config/site";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = siteConfig.url;
 
-  // Fetch all published listings for dynamic routes
-  const listings = await getPublishedListings(undefined, undefined, 1000, 0).catch(() => []);
+  // Fetch dynamic content in parallel
+  const [listings, blogPosts] = await Promise.all([
+    getPublishedListings(undefined, undefined, 1000, 0).catch(() => []),
+    getAllPosts().catch(() => []),
+  ]);
 
   const CORRIDOR_SLUGS = [
     "cbd-kilimani",
@@ -23,15 +27,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "westlands-parklands",
     "south-b-south-c",
     "south-metro-airport",
-  ];
-
-  // Blog post slugs (Sanity-managed; keep in sync when new posts publish)
-  const BLOG_SLUGS = [
-    "understanding-lease-agreements-kenya",
-    "nairobi-rental-market-2026",
-    "tenant-rights-kenya",
-    "property-valuation-guide",
-    "kdpa-landlords-tenants",
   ];
 
   // Static routes - same in both English and Swahili
@@ -48,7 +43,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/faq",
     "/complaints",
     ...CORRIDOR_SLUGS.map((s) => `/corridors/${s}`),
-    ...BLOG_SLUGS.map((s) => `/blog/${s}`),
   ];
 
   // Generate sitemap entries for both locales with hreflang alternates
@@ -81,5 +75,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   }));
 
-  return [...staticSitemapEntries, ...propertyRoutes];
+  // Dynamic routes: blog posts from Sanity (only slugs that actually exist)
+  const blogRoutes: MetadataRoute.Sitemap = blogPosts.map((post) => ({
+    url: `${baseUrl}/en/blog/${post.slug}`,
+    lastModified: post.publishedAt ?? new Date().toISOString().split("T")[0],
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+    alternates: {
+      languages: {
+        "en-KE":     `${baseUrl}/en/blog/${post.slug}`,
+        "sw-KE":     `${baseUrl}/sw/blog/${post.slug}`,
+        "x-default": `${baseUrl}/en/blog/${post.slug}`,
+      },
+    },
+  }));
+
+  return [...staticSitemapEntries, ...blogRoutes, ...propertyRoutes];
 }

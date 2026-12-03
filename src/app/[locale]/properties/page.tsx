@@ -11,7 +11,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: "Search Properties",
     description: "Browse available residential and commercial properties managed by Chabrin Agencies across Nairobi, Kiambu, Murang'a, Kajiado, Machakos and beyond. Filter by region, type, bedrooms and budget - with an interactive map.",
-    alternates: { canonical: `${siteConfig.url}/${locale}/properties` },
+    alternates: {
+      canonical: `${siteConfig.url}/${locale}/properties`,
+      languages: { en: `${siteConfig.url}/en/properties`, sw: `${siteConfig.url}/sw/properties` },
+    },
   };
 }
 

@@ -14,7 +14,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: "Our Services",
     description: "Property management, leasing, valuation and facilities management services across Nairobi, Kiambu, Murang'a, Kajiado and surrounding counties by Chabrin Agencies.",
-    alternates: { canonical: `${siteConfig.url}/${locale}/services` },
+    alternates: {
+      canonical: `${siteConfig.url}/${locale}/services`,
+      languages: { en: `${siteConfig.url}/en/services`, sw: `${siteConfig.url}/sw/services` },
+    },
   };
 }
 
