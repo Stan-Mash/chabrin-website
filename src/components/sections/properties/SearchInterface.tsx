@@ -471,7 +471,8 @@ function EmptyState({ onClear }: { onClear: () => void }) {
 
 // ── Main SearchInterface ──────────────────────────────────────────────────────
 
-export default function SearchInterface() {
+export default function SearchInterface({ initialListings }: { initialListings?: SearchListing[] }) {
+  const listings = (initialListings && initialListings.length > 0) ? initialListings : ALL_LISTINGS;
   const [searchQuery, setSearchQuery] = useState("");
   const [type,        setType]        = useState("");
   const [beds,        setBeds]        = useState("");
@@ -522,7 +523,7 @@ export default function SearchInterface() {
 
   // Apply filters + sort
   const filtered = useMemo(() => {
-    const results = ALL_LISTINGS.filter((l) => {
+    const results = listings.filter((l) => {
       // Text search: matches title, area, strategic_region
       if (searchQuery) {
         const q = searchQuery.toLowerCase();
@@ -552,10 +553,10 @@ export default function SearchInterface() {
       // newest (default): most recently published first
       return new Date(b.published_at).getTime() - new Date(a.published_at).getTime();
     });
-  }, [searchQuery, type, beds, maxPrice, sortBy]);
+  }, [listings, searchQuery, type, beds, maxPrice, sortBy]);
 
   // No live listings yet — show the Space Acquisition Desk
-  if (ALL_LISTINGS.length === 0) return <SpaceAcquisitionDesk />;
+  if (listings.length === 0) return <SpaceAcquisitionDesk />;
 
   return (
     <div id="search-listings" className="min-h-screen bg-slate-50">
