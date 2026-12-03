@@ -11,13 +11,24 @@ type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "faq" });
+  const pageUrl = `${siteConfig.url}/${locale}/faq`;
+  const title = t("hero_title");
+  const desc = t("hero_subtitle");
   return {
-    title: t("hero_title"),
-    description: t("hero_subtitle"),
+    title,
+    description: desc,
     alternates: {
-      canonical: `${siteConfig.url}/${locale}/faq`,
+      canonical: pageUrl,
       languages: { en: `${siteConfig.url}/en/faq`, sw: `${siteConfig.url}/sw/faq` },
     },
+    openGraph: {
+      type: "website",
+      url: pageUrl,
+      title: `${title} | Chabrin Agencies Limited`,
+      description: desc,
+      images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: "Chabrin Agencies FAQ" }],
+    },
+    twitter: { card: "summary_large_image", title: `${title} | Chabrin Agencies Limited`, description: desc },
   };
 }
 

@@ -297,6 +297,11 @@ We recognise that KDPA compliance is not a one-time project but an ongoing oblig
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug, locale } = await params;
+  const pageUrl = `${siteConfig.url}/${locale}/blog/${slug}`;
+  const langs = {
+    "en-KE": `${siteConfig.url}/en/blog/${slug}`,
+    "sw-KE": `${siteConfig.url}/sw/blog/${slug}`,
+  };
 
   try {
     const post = await getPostBySlug(slug);
@@ -304,12 +309,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       return {
         title: post.title,
         description: post.excerpt,
-        alternates: {
-          canonical: `${siteConfig.url}/${locale}/blog/${slug}`,
-          languages: {
-            "en-KE": `${siteConfig.url}/en/blog/${slug}`,
-            "sw-KE": `${siteConfig.url}/sw/blog/${slug}`,
-          },
+        alternates: { canonical: pageUrl, languages: langs },
+        openGraph: {
+          type: "article",
+          url: pageUrl,
+          title: post.title,
+          description: post.excerpt,
+          publishedTime: post.publishedAt,
+          authors: [siteConfig.name],
+          images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: post.title }],
+        },
+        twitter: {
+          card: "summary_large_image",
+          title: post.title,
+          description: post.excerpt,
+          images: [siteConfig.ogImage],
         },
       };
     }
@@ -320,12 +334,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     title: article.title,
-    alternates: {
-      canonical: `${siteConfig.url}/${locale}/blog/${slug}`,
-      languages: {
-        "en-KE": `${siteConfig.url}/en/blog/${slug}`,
-        "sw-KE": `${siteConfig.url}/sw/blog/${slug}`,
-      },
+    description: article.body?.slice(0, 160).replace(/#+\s|##\s/g, "").trim(),
+    alternates: { canonical: pageUrl, languages: langs },
+    openGraph: {
+      type: "article",
+      url: pageUrl,
+      title: article.title,
+      description: article.body?.slice(0, 160).replace(/#+\s|##\s/g, "").trim(),
+      publishedTime: article.publishedAt,
+      authors: [siteConfig.name],
+      images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: article.title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: article.title,
+      description: article.body?.slice(0, 160).replace(/#+\s|##\s/g, "").trim(),
+      images: [siteConfig.ogImage],
     },
   };
 }
@@ -436,6 +460,7 @@ export default async function BlogPostPage({ params }: Props) {
   const category    = sanityPost?.category ?? article!.category;
   const publishedAt = sanityPost?.publishedAt ?? article!.publishedAt;
   const readTime    = sanityPost?.readTime ?? article!.readTime;
+  const excerpt     = sanityPost?.excerpt  ?? article!.body?.slice(0, 200) ?? "";
   const sanityBody  = sanityPost?.body ?? null;
   const hardcodedBody = article?.body ?? "";
 
@@ -444,8 +469,10 @@ export default async function BlogPostPage({ params }: Props) {
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": title,
+    "description": excerpt,
     "datePublished": publishedAt,
     "dateModified": publishedAt,
+    "image": `${base}/og-image.png`,
     "author": { "@type": "Organization", "name": "Chabrin Agencies Limited", "url": base },
     "publisher": {
       "@type": "Organization",

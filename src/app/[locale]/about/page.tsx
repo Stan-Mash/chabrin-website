@@ -11,13 +11,23 @@ type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
+  const pageUrl = `${siteConfig.url}/${locale}/about`;
+  const desc = "Over 30 years of trusted property management across Nairobi, Kiambu, Murang'a, Kajiado, Machakos, and beyond. Learn about Chabrin Agencies.";
   return {
     title: "About Us",
-    description: "Over 30 years of trusted property management across Nairobi, Kiambu, Murang'a, Kajiado, Machakos, and beyond. Learn about Chabrin Agencies.",
+    description: desc,
     alternates: {
-      canonical: `${siteConfig.url}/${locale}/about`,
+      canonical: pageUrl,
       languages: { en: `${siteConfig.url}/en/about`, sw: `${siteConfig.url}/sw/about` },
     },
+    openGraph: {
+      type: "website",
+      url: pageUrl,
+      title: "About Us | Chabrin Agencies Limited",
+      description: desc,
+      images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: "About Chabrin Agencies" }],
+    },
+    twitter: { card: "summary_large_image", title: "About Us | Chabrin Agencies Limited", description: desc },
   };
 }
 

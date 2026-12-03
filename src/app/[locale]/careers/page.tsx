@@ -8,13 +8,23 @@ export const revalidate = 60;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
+  const pageUrl = `${siteConfig.url}/${locale}/careers`;
+  const desc = "Join Chabrin Agencies Limited - Kenya's trusted property management company. View open positions across Nairobi, Kiambu, Murang'a, Kajiado, Machakos and beyond.";
   return {
     title: "Careers",
-    description: "Join Chabrin Agencies Limited - Kenya's trusted property management company. View open positions across Nairobi, Kiambu, Murang'a, Kajiado, Machakos and beyond.",
+    description: desc,
     alternates: {
-      canonical: `${siteConfig.url}/${locale}/careers`,
+      canonical: pageUrl,
       languages: { en: `${siteConfig.url}/en/careers`, sw: `${siteConfig.url}/sw/careers` },
     },
+    openGraph: {
+      type: "website",
+      url: pageUrl,
+      title: "Careers | Chabrin Agencies Limited",
+      description: desc,
+      images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: "Careers at Chabrin Agencies" }],
+    },
+    twitter: { card: "summary_large_image", title: "Careers | Chabrin Agencies Limited", description: desc },
   };
 }
 

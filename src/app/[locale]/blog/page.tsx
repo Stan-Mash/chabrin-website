@@ -4,16 +4,27 @@ import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { getAllPosts, type SanityPost } from "@/sanity/queries/blog";
 import { siteConfig } from "@/config/site";
+import { BreadcrumbSchema } from "@/components/layout/StructuredData";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
+  const pageUrl = `${siteConfig.url}/${locale}/blog`;
+  const desc = "Property market insights, landlord guides, tenant tips, and real estate news from Chabrin Agencies Limited.";
   return {
     title: "Blog & Insights",
-    description: "Property market insights, landlord guides, tenant tips, and real estate news from Chabrin Agencies Limited.",
+    description: desc,
     alternates: {
-      canonical: `${siteConfig.url}/${locale}/blog`,
+      canonical: pageUrl,
       languages: { en: `${siteConfig.url}/en/blog`, sw: `${siteConfig.url}/sw/blog` },
     },
+    openGraph: {
+      type: "website",
+      url: pageUrl,
+      title: "Blog & Insights | Chabrin Agencies Limited",
+      description: desc,
+      images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: "Chabrin Agencies Blog" }],
+    },
+    twitter: { card: "summary_large_image", title: "Blog & Insights | Chabrin Agencies Limited", description: desc },
   };
 }
 
@@ -179,6 +190,10 @@ export default async function BlogPage({ params }: Props) {
 
   return (
     <main className="min-h-screen bg-white">
+      <BreadcrumbSchema items={[
+        { name: "Home", url: `${siteConfig.url}/${locale}` },
+        { name: "Blog", url: `${siteConfig.url}/${locale}/blog` },
+      ]} />
 
       {/* Hero */}
       <section className="bg-brand-navy text-white py-16 px-4">
