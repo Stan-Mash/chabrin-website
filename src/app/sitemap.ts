@@ -61,11 +61,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   // Dynamic routes: property detail pages with hreflang alternates
-  // Exclude CAL-NBO-2026-* references — these are seed listings that return HTTP 410
-  // via middleware while Google deindexes them.
-  const propertyRoutes: MetadataRoute.Sitemap = listings
-    .filter((listing) => !/^CAL-NBO-2026-/i.test(listing.reference))
-    .map((listing) => ({
+  const propertyRoutes: MetadataRoute.Sitemap = listings.map((listing) => ({
     url: `${baseUrl}/en/properties/${listing.reference}`,
     lastModified: listing.updated_at,
     changeFrequency: "weekly" as const,
