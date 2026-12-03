@@ -1,6 +1,7 @@
 ﻿import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { PortableText, type PortableTextComponents } from "@portabletext/react";
 import { getAllPosts, getPostBySlug } from "@/sanity/queries/blog";
 import { siteConfig } from "@/config/site";
 import { BreadcrumbSchema } from "@/components/layout/StructuredData";
@@ -358,6 +359,34 @@ function formatDate(iso: string): string {
   });
 }
 
+const portableTextComponents: PortableTextComponents = {
+  block: {
+    h2: ({ children }) => (
+      <h2 className="text-xl font-bold text-brand-navy mt-8 mb-3">{children}</h2>
+    ),
+    h3: ({ children }) => (
+      <h3 className="text-lg font-bold text-brand-navy mt-6 mb-2">{children}</h3>
+    ),
+    normal: ({ children }) => (
+      <p className="text-slate-600 leading-relaxed mb-4">{children}</p>
+    ),
+  },
+  list: {
+    bullet: ({ children }) => (
+      <ul className="list-disc list-inside space-y-1.5 mb-4 text-slate-600">{children}</ul>
+    ),
+  },
+  listItem: {
+    bullet: ({ children }) => <li className="leading-relaxed">{children}</li>,
+  },
+  marks: {
+    strong: ({ children }) => (
+      <strong className="font-semibold text-brand-navy">{children}</strong>
+    ),
+    em: ({ children }) => <em className="italic">{children}</em>,
+  },
+};
+
 function ArticleBody({ content }: { content: string }) {
   const paragraphs = content.split("\n\n");
   return (
@@ -407,7 +436,8 @@ export default async function BlogPostPage({ params }: Props) {
   const category    = sanityPost?.category ?? article!.category;
   const publishedAt = sanityPost?.publishedAt ?? article!.publishedAt;
   const readTime    = sanityPost?.readTime ?? article!.readTime;
-  const body        = article?.body ?? "";
+  const sanityBody  = sanityPost?.body ?? null;
+  const hardcodedBody = article?.body ?? "";
 
   const base = siteConfig.url;
   const articleJsonLd = {
@@ -471,8 +501,12 @@ export default async function BlogPostPage({ params }: Props) {
 
       {/* Article body */}
       <article className="max-w-3xl mx-auto px-4 py-12">
-        {body ? (
-          <ArticleBody content={body} />
+        {sanityBody ? (
+          <div className="prose prose-slate max-w-none">
+            <PortableText value={sanityBody} components={portableTextComponents} />
+          </div>
+        ) : hardcodedBody ? (
+          <ArticleBody content={hardcodedBody} />
         ) : (
           <p className="text-slate-500 italic">Full article content coming soon.</p>
         )}

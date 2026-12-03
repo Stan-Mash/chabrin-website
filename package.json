@@ -14,6 +14,7 @@
     "@changey/react-leaflet-markercluster": "^4.0.0-rc1",
     "@hookform/resolvers": "^5.2.2",
     "@marsidev/react-turnstile": "^1.5.0",
+    "@portabletext/react": "^8.0.2",
     "@sanity/client": "^7.20.0",
     "@sanity/image-url": "^2.1.1",
     "@t3-oss/env-nextjs": "^0.13.11",
