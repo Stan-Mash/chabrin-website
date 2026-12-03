@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import FaqClient from "./FaqClient";
+import { FAQSchema } from "@/components/layout/StructuredData";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -44,8 +45,15 @@ export default async function FaqPage({ params }: Props) {
       : "Hello, I have a question about Chabrin's services."
   )}`;
 
+  const allFaqs = [...tenants, ...owners, ...investors].map((item) => ({
+    question: item.q,
+    answer: item.a,
+  }));
+
   return (
     <>
+      <FAQSchema faqs={allFaqs} />
+
       {/* ── Hero ─────────────────────────────────────────────────────────── */}
       <section className="bg-[#0D1B8E] py-16 sm:py-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
