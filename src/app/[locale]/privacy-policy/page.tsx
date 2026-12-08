@@ -54,8 +54,8 @@ export default function PrivacyPolicyPage() {
           </p>
           <address className="not-italic bg-slate-50 rounded-xl p-5 text-sm leading-7 border border-slate-100">
             <strong>Chabrin Agencies Limited</strong><br />
-            Nacico Plaza, 5th Floor, Room 517<br />
-            Landhies Road, Nairobi, Kenya<br />
+            752 San Jose', Garden Estate Road<br />
+            Nairobi, Kenya<br />
             P.O Box 16659-00620, Nairobi<br />
             Email: <a href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a><br />
             Phone: <a href={`tel:${siteConfig.contact.phone}`}>{siteConfig.contact.phone}</a>
@@ -174,7 +174,7 @@ export default function PrivacyPolicyPage() {
           <address className="not-italic bg-slate-50 rounded-xl p-5 text-sm leading-7 border border-slate-100">
             <strong>Data Protection Officer</strong><br />
             Chabrin Agencies Limited<br />
-            Nacico Plaza, 5th Floor, Room 517, Landhies Road<br />
+            752 San Jose', Garden Estate Road<br />
             Nairobi, Kenya<br />
             Email: <a href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a><br />
             Phone: <a href={`tel:${siteConfig.contact.phone}`}>{siteConfig.contact.phone}</a>

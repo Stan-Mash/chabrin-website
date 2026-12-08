@@ -19,7 +19,7 @@ export const siteConfig = {
     phone: "+254 720 854 389",
     phone2: "+254 745 912 688",
     whatsapp: "254720854389",
-    address: "Nacico Plaza, 5th Floor, Room 517, Landhies Road, Nairobi",
+    address: "752 San Jose', Garden Estate Road, Nairobi",
     pobox: "P.O Box 16659-00620, Nairobi",
   },
   social: {

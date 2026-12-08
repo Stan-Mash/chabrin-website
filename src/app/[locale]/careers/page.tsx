@@ -212,7 +212,7 @@ export default async function CareersPage({ params }: { params: Promise<{ locale
                       title: "Administration & IT",
                       dept: "Administration",
                       colour: "border-purple-200 bg-purple-50/40",
-                      desc: "Front-office operations, records management, CHIPS system support, digital marketing, and infrastructure for Chabrin's Nacico Plaza headquarters.",
+                      desc: "Front-office operations, records management, CHIPS system support, digital marketing, and infrastructure for Chabrin's Garden Estate headquarters.",
                       roles: ["Admin Assistant", "IT Support Officer", "Digital Marketer"],
                     },
                   ].map((div) => (

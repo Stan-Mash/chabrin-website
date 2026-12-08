@@ -259,7 +259,7 @@ async function sendCvUploadEmail(
     </p>
 
     <p style="margin:20px 0 0;font-size:11px;color:#94a3b8;border-top:1px solid #f1f5f9;padding-top:14px;">
-      Chabrin Agencies Limited &#183; Nacico Plaza, 5th Floor, Room 517, Landhies Road, Nairobi &#183; EARB Registered<br>
+      Chabrin Agencies Limited &#183; 752 San Jose', Garden Estate Road, Nairobi &#183; EARB Registered<br>
       Your personal data is handled in accordance with the Kenya Data Protection Act 2019.
     </p>
   </div>
@@ -359,7 +359,7 @@ async function sendWaitingListEmail(
       <a href="mailto:${siteConfig.contact.careersEmail}" style="color:#0D1B8E;">${siteConfig.contact.careersEmail}</a>
     </p>
     <p style="margin:20px 0 0;font-size:11px;color:#94a3b8;border-top:1px solid #f1f5f9;padding-top:14px;">
-      Chabrin Agencies Limited &#183; Nacico Plaza, 5th Floor, Room 517, Landhies Road, Nairobi &#183; EARB Registered<br>
+      Chabrin Agencies Limited &#183; 752 San Jose', Garden Estate Road, Nairobi &#183; EARB Registered<br>
       Your personal data is held securely in accordance with the Kenya Data Protection Act 2019.
       To request removal, reply to this email.
     </p>
@@ -413,7 +413,7 @@ async function sendOfferDeclinedEmail(
       <a href="mailto:${siteConfig.contact.careersEmail}" style="color:#0D1B8E;">${siteConfig.contact.careersEmail}</a>
     </p>
     <p style="margin:20px 0 0;font-size:11px;color:#94a3b8;border-top:1px solid #f1f5f9;padding-top:14px;">
-      Chabrin Agencies Limited &#183; Nacico Plaza, 5th Floor, Room 517, Landhies Road, Nairobi &#183; EARB Registered
+      Chabrin Agencies Limited &#183; 752 San Jose', Garden Estate Road, Nairobi &#183; EARB Registered
     </p>
   </div>
 </div>`;
@@ -475,7 +475,7 @@ async function sendNewOpportunityEmail(
       <a href="mailto:${siteConfig.contact.careersEmail}" style="color:#0D1B8E;">${siteConfig.contact.careersEmail}</a>
     </p>
     <p style="margin:20px 0 0;font-size:11px;color:#94a3b8;border-top:1px solid #f1f5f9;padding-top:14px;">
-      Chabrin Agencies Limited &#183; Nacico Plaza, 5th Floor, Room 517, Landhies Road, Nairobi &#183; EARB Registered<br>
+      Chabrin Agencies Limited &#183; 752 San Jose', Garden Estate Road, Nairobi &#183; EARB Registered<br>
       You are receiving this because you previously applied with us and requested to be kept on file.
       To be removed, reply to this email.
     </p>
@@ -600,7 +600,7 @@ async function sendInterviewInviteEmail(
     </p>
 
     <p style="margin:20px 0 0;font-size:11px;color:#94a3b8;border-top:1px solid #f1f5f9;padding-top:14px;">
-      Chabrin Agencies Limited &#183; Nacico Plaza, 5th Floor, Room 517, Landhies Road, Nairobi &#183; EARB Registered<br>
+      Chabrin Agencies Limited &#183; 752 San Jose', Garden Estate Road, Nairobi &#183; EARB Registered<br>
       Your personal data is handled in accordance with the Kenya Data Protection Act 2019.
     </p>
   </div>

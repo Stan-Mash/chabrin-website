@@ -205,7 +205,7 @@ function candidateConfirmationHtml(name: string, reference: string, jobTitle: st
     </p>
 
     <p style="margin:20px 0 0;font-size:11px;color:#94a3b8;border-top:1px solid #f1f5f9;padding-top:14px;">
-      Chabrin Agencies Limited &#183; Nacico Plaza, 5th Floor, Room 517, Landhies Road, Nairobi &#183; EARB Registered<br>
+      Chabrin Agencies Limited &#183; 752 San Jose', Garden Estate Road, Nairobi &#183; EARB Registered<br>
       Your personal data is handled in accordance with the Kenya Data Protection Act 2019.
       <a href="${siteConfig.url}/en/privacy-policy" style="color:#94a3b8;">Privacy Policy</a>
     </p>
@@ -276,7 +276,7 @@ function stageChangeEmailHtml(
       Questions? <a href="mailto:${siteConfig.contact.careersEmail}" style="color:#0D1B8E;">${siteConfig.contact.careersEmail}</a>
     </p>
     <p style="margin:18px 0 0;font-size:11px;color:#94a3b8;border-top:1px solid #f1f5f9;padding-top:14px;">
-      Chabrin Agencies Limited &#183; Nacico Plaza, 5th Floor, Room 517, Landhies Road, Nairobi
+      Chabrin Agencies Limited &#183; 752 San Jose', Garden Estate Road, Nairobi
     </p>
   </div>
 </div>`;

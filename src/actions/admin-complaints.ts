@@ -119,7 +119,7 @@ function statusUpdateEmailHtml(
     </p>
 
     <p style="margin:20px 0 0;font-size:10px;color:#94a3b8;border-top:1px solid #f1f5f9;padding-top:16px;">
-      Chabrin Agencies Limited · Nacico Plaza, 5th Floor, Landhies Road, Nairobi · EARB Registered
+      Chabrin Agencies Limited · 752 San Jose', Garden Estate Road, Nairobi · EARB Registered
     </p>
   </div>
 </div>`;

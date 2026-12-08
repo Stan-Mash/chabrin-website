@@ -151,7 +151,7 @@ export default function MaintenancePage() {
               <ContactRow
                 icon="📍"
                 label="Office"
-                value="Nacico Plaza, 5th Floor, Landhies Road, Nairobi"
+                value="752 San Jose', Garden Estate Road, Nairobi"
               />
             </div>
 

@@ -259,7 +259,7 @@ function confirmationEmailHtml(name: string, reference: string, category: string
 
     <p style="margin:24px 0 0;font-size:11px;color:#94a3b8;border-top:1px solid #f1f5f9;padding-top:16px;">
       This is an automated confirmation. Do not reply to this email - use your reference number when contacting us.
-      Chabrin Agencies Limited · Nacico Plaza, 5th Floor, Landhies Road, Nairobi · EARB Registered
+      Chabrin Agencies Limited · 752 San Jose', Garden Estate Road, Nairobi · EARB Registered
     </p>
   </div>
 </div>`;

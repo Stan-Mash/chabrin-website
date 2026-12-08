@@ -31,8 +31,8 @@ export default function ContactInfo() {
             <div>
               <p className="font-semibold text-brand-navy text-sm mb-0.5">Office</p>
               <p className="text-slate-500 text-sm leading-relaxed">
-                Nacico Plaza, 5th Floor, Room 517<br />
-                Landhies Road, Nairobi<br />
+                752 San Jose', Garden Estate Road<br />
+                Nairobi<br />
                 <span className="text-slate-400">{siteConfig.contact.pobox}</span>
               </p>
             </div>
@@ -123,8 +123,8 @@ export default function ContactInfo() {
       {/* ── Map ────────────────────────────────────────────────────────── */}
       <div className="rounded-2xl overflow-hidden shadow-card">
         <iframe
-          title="Nacico Plaza, Landhies Road, Nairobi"
-          src="https://maps.google.com/maps?q=Nacico+Plaza,+Landhies+Road,+Nairobi&t=&z=16&ie=UTF8&iwloc=&output=embed"
+          title="752 San Jose', Garden Estate Road, Nairobi"
+          src="https://maps.google.com/maps?q=752+San+Jose,+Garden+Estate+Road,+Nairobi&t=&z=16&ie=UTF8&iwloc=&output=embed"
           width="100%"
           height="220"
           style={{ border: 0, display: "block" }}
@@ -149,7 +149,7 @@ export default function ContactInfo() {
             </span>
             <div>
               <p className="text-xs font-bold text-brand-navy mb-0.5">By Vehicle / Taxi</p>
-              <p className="text-slate-500 text-xs leading-relaxed">Head to Landhies Road near River Road. Nacico Plaza is prominent on the right. Paid parking is available on the street and nearby.</p>
+              <p className="text-slate-500 text-xs leading-relaxed">Take Garden Estate Road off Thika Road (near Ridgeways). 752 San Jose' is on the left. Ample parking is available within the compound.</p>
             </div>
           </div>
           {/* Walking from CBD */}
@@ -160,8 +160,8 @@ export default function ContactInfo() {
               </svg>
             </span>
             <div>
-              <p className="text-xs font-bold text-brand-navy mb-0.5">Walking from CBD</p>
-              <p className="text-slate-500 text-xs leading-relaxed">From Tom Mboya Street, head east on River Road. Turn right onto Landhies Road — Nacico Plaza is a 5-minute walk on your left. Take the lift to 5th Floor, Room 517.</p>
+              <p className="text-xs font-bold text-brand-navy mb-0.5">From the CBD</p>
+              <p className="text-slate-500 text-xs leading-relaxed">Take Thika Road from the CBD. Exit at the Garden Estate / Ridgeways interchange and follow Garden Estate Road. 752 San Jose' is a short drive from the junction.</p>
             </div>
           </div>
           {/* Public Transit */}
@@ -173,12 +173,12 @@ export default function ContactInfo() {
             </span>
             <div>
               <p className="text-xs font-bold text-brand-navy mb-0.5">By Public Transit</p>
-              <p className="text-slate-500 text-xs leading-relaxed">Take any matatu serving the River Road / Gikomba / Landhies Road route. Alight at the Landhies Road stage. Nacico Plaza is directly visible from the stage.</p>
+              <p className="text-slate-500 text-xs leading-relaxed">Take any matatu headed to Garden Estate / Ridgeways via Thika Road. Alight at the Garden Estate Road stage and walk to 752 San Jose'.</p>
             </div>
           </div>
         </div>
         <Link
-          href="https://maps.google.com/?q=Nacico+Plaza+Landhies+Road+Nairobi"
+          href="https://maps.google.com/?q=752+San+Jose+Garden+Estate+Road+Nairobi"
           target="_blank"
           rel="noopener noreferrer"
           className="mt-4 inline-flex items-center gap-1.5 text-brand-cyan text-xs font-semibold hover:underline"
