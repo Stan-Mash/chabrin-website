@@ -31,7 +31,7 @@ export default function ContactInfo() {
             <div>
               <p className="font-semibold text-brand-navy text-sm mb-0.5">Office</p>
               <p className="text-slate-500 text-sm leading-relaxed">
-                752 San Jose', Garden Estate Road<br />
+                752 San Jose&apos;, Garden Estate Road<br />
                 Nairobi<br />
                 <span className="text-slate-400">{siteConfig.contact.pobox}</span>
               </p>
@@ -149,7 +149,7 @@ export default function ContactInfo() {
             </span>
             <div>
               <p className="text-xs font-bold text-brand-navy mb-0.5">By Vehicle / Taxi</p>
-              <p className="text-slate-500 text-xs leading-relaxed">Take Garden Estate Road off Thika Road (near Ridgeways). 752 San Jose' is on the left. Ample parking is available within the compound.</p>
+              <p className="text-slate-500 text-xs leading-relaxed">Take Garden Estate Road off Thika Road (near Ridgeways). 752 San Jose&apos; is on the left. Ample parking is available within the compound.</p>
             </div>
           </div>
           {/* Walking from CBD */}
@@ -161,7 +161,7 @@ export default function ContactInfo() {
             </span>
             <div>
               <p className="text-xs font-bold text-brand-navy mb-0.5">From the CBD</p>
-              <p className="text-slate-500 text-xs leading-relaxed">Take Thika Road from the CBD. Exit at the Garden Estate / Ridgeways interchange and follow Garden Estate Road. 752 San Jose' is a short drive from the junction.</p>
+              <p className="text-slate-500 text-xs leading-relaxed">Take Thika Road from the CBD. Exit at the Garden Estate / Ridgeways interchange and follow Garden Estate Road. 752 San Jose&apos; is a short drive from the junction.</p>
             </div>
           </div>
           {/* Public Transit */}
@@ -173,7 +173,7 @@ export default function ContactInfo() {
             </span>
             <div>
               <p className="text-xs font-bold text-brand-navy mb-0.5">By Public Transit</p>
-              <p className="text-slate-500 text-xs leading-relaxed">Take any matatu headed to Garden Estate / Ridgeways via Thika Road. Alight at the Garden Estate Road stage and walk to 752 San Jose'.</p>
+              <p className="text-slate-500 text-xs leading-relaxed">Take any matatu headed to Garden Estate / Ridgeways via Thika Road. Alight at the Garden Estate Road stage and walk to 752 San Jose&apos;.</p>
             </div>
           </div>
         </div>

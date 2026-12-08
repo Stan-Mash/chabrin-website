@@ -54,7 +54,7 @@ export default function PrivacyPolicyPage() {
           </p>
           <address className="not-italic bg-slate-50 rounded-xl p-5 text-sm leading-7 border border-slate-100">
             <strong>Chabrin Agencies Limited</strong><br />
-            752 San Jose', Garden Estate Road<br />
+            752 San Jose&apos;, Garden Estate Road<br />
             Nairobi, Kenya<br />
             P.O Box 16659-00620, Nairobi<br />
             Email: <a href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a><br />
@@ -174,7 +174,7 @@ export default function PrivacyPolicyPage() {
           <address className="not-italic bg-slate-50 rounded-xl p-5 text-sm leading-7 border border-slate-100">
             <strong>Data Protection Officer</strong><br />
             Chabrin Agencies Limited<br />
-            752 San Jose', Garden Estate Road<br />
+            752 San Jose&apos;, Garden Estate Road<br />
             Nairobi, Kenya<br />
             Email: <a href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a><br />
             Phone: <a href={`tel:${siteConfig.contact.phone}`}>{siteConfig.contact.phone}</a>
