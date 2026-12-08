@@ -131,7 +131,16 @@ export default function Footer() {
                   {siteConfig.contact.phone2}
                 </a>
               </li>
-              <li className="leading-relaxed">{siteConfig.contact.address}</li>
+              <li className="leading-relaxed">
+                <a
+                  href="https://maps.google.com/?q=752+San+Jose+Garden+Estate+Road+Nairobi"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors"
+                >
+                  {siteConfig.contact.address}
+                </a>
+              </li>
               <li className="text-white/40 text-xs">{siteConfig.contact.pobox}</li>
               <li className="pt-1 border-t border-white/10 mt-1">
                 <p className="text-[10px] font-bold tracking-widest uppercase text-brand-cyan/70 mb-2">

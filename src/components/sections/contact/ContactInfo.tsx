@@ -30,11 +30,16 @@ export default function ContactInfo() {
             </svg>
             <div>
               <p className="font-semibold text-brand-navy text-sm mb-0.5">Office</p>
-              <p className="text-slate-500 text-sm leading-relaxed">
+              <a
+                href="https://maps.google.com/?q=752+San+Jose+Garden+Estate+Road+Nairobi"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-slate-500 text-sm leading-relaxed hover:text-brand-cyan transition-colors"
+              >
                 752 San Jose&apos;, Garden Estate Road<br />
-                Nairobi<br />
-                <span className="text-slate-400">{siteConfig.contact.pobox}</span>
-              </p>
+                Nairobi
+              </a>
+              <p className="text-slate-400 text-sm mt-0.5">{siteConfig.contact.pobox}</p>
             </div>
           </div>
 
